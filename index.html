@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Webcraft — Fast Websites with Zero Monthly Hosting</title>
-  <meta name="description" content="Webcraft builds fast, mobile-first business websites, WhatsApp storefronts, and web apps with free lifetime hosting." />
+  <title>Webcraft — Fast Websites with Zero Monthly Fees</title>
+  <meta name="description" content="Webcraft builds fast, mobile-first business websites, WhatsApp product stores, and custom web apps with one-time pricing and no monthly platform fees." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,7 +19,6 @@
       --primary-dark: #1d4ed8;
       --whatsapp: #16a34a;
       --whatsapp-dark: #15803d;
-      --accent-soft: #eff6ff;
       --radius: 16px;
       --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
     }
@@ -59,7 +58,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(248, 250, 252, 0.88);
+      background: rgba(248, 250, 252, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -69,7 +68,7 @@
       align-items: center;
       justify-content: space-between;
       height: 68px;
-      gap: 16px;
+      gap: 10px;
     }
 
     .brand {
@@ -79,6 +78,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .brand-dot {
@@ -101,6 +101,12 @@
       color: var(--text);
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -121,8 +127,8 @@
     }
 
     .btn-sm {
-      padding: 9px 14px;
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      font-size: 0.83rem;
       border-radius: 10px;
     }
 
@@ -208,14 +214,27 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 40px;
+      margin-bottom: 18px;
+    }
+
+    .hero-sublink {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 36px;
+      transition: color 0.15s ease;
+    }
+
+    .hero-sublink:hover {
+      color: var(--primary);
     }
 
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -240,7 +259,7 @@
 
     .section-head {
       text-align: center;
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 36px;
     }
 
@@ -438,7 +457,16 @@
     .price-desc {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    .price-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
     }
 
     .price-amount {
@@ -446,6 +474,7 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       margin-bottom: 18px;
+      line-height: 1.15;
     }
 
     .price-amount span {
@@ -479,6 +508,21 @@
     .price-card .btn {
       margin-top: auto;
       width: 100%;
+    }
+
+    .guarantee-note {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 12px 18px;
+      border-radius: 12px;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     /* Contact Box */
@@ -537,7 +581,7 @@
 
     .contact-note {
       text-align: center;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-top: 14px;
     }
@@ -582,9 +626,14 @@
         <a href="#pricing">Packages</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="#contact" class="btn btn-whatsapp btn-sm js-wa-direct" target="_blank" rel="noopener noreferrer">
-        WhatsApp
-      </a>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-whatsapp btn-sm js-wa-direct" target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+        <a href="#contact" class="btn btn-primary btn-sm js-email-direct">
+          Email
+        </a>
+      </div>
     </div>
   </header>
 
@@ -596,21 +645,25 @@
           <span class="badge-pulse"></span>
           Open for new websites &amp; storefronts
         </div>
-        <h1>Fast, Mobile-First Websites with <span>Zero Monthly Hosting Fees</span></h1>
+        <h1>Fast, Mobile-First Websites with <span>Zero Monthly Fees</span></h1>
         <p>
-          Webcraft builds clean business websites, WhatsApp-ordering product stores, and live web apps that load fast on mobile—without expensive Shopify or monthly server bills.
+          Webcraft builds clean business websites, WhatsApp-ordering product stores, and custom web apps that load fast on mobile—without recurring monthly store subscriptions.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-whatsapp js-wa-direct" target="_blank" rel="noopener noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.93 11.93 0 0 0 5.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.41ZM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.84-9.92 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
             Chat on WhatsApp
           </a>
-          <a href="#work" class="btn btn-outline">View Live Projects ↓</a>
+          <a href="#contact" class="btn btn-primary js-email-direct">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+            Send an Email
+          </a>
         </div>
+        <a href="#work" class="hero-sublink">Explore live projects ↓</a>
 
         <div class="trust-strip">
-          <div class="trust-item">⚡ Free Cloudflare Hosting</div>
-          <div class="trust-item">📱 Built for Mobile Buyers</div>
+          <div class="trust-item">⚡ Fast Mobile Loading</div>
+          <div class="trust-item">💳 Zero Monthly Platform Fees</div>
           <div class="trust-item">✏️ Easy Phone Admin Updates</div>
           <div class="trust-item">💬 Fast Chat Support</div>
         </div>
@@ -623,25 +676,25 @@
         <div class="section-head">
           <div class="section-kicker">Portfolio</div>
           <h2>Live Websites &amp; Apps</h2>
-          <p>Every project below is live and running in production—tap any card to test it yourself.</p>
+          <p>Every project below is live and running—tap any card to test it yourself on your phone.</p>
         </div>
 
         <div class="projects-grid">
           <!-- Project 1: Quins Perfumes -->
           <article class="project-card">
             <div class="project-banner banner-quins">
-              <span class="project-type">E-Commerce Storefront</span>
+              <span class="project-type">Online Storefront</span>
               <h3>Quins Perfumes</h3>
             </div>
             <div class="project-body">
               <p>
-                A live fragrance catalog built for a retail brand with a PIN-protected admin dashboard. The owner can add products, upload bottle photos directly from their phone, edit prices, and receive customer orders on WhatsApp.
+                A live fragrance catalog built for a retail brand with a private PIN-protected admin panel. The owner can add products, upload bottle photos directly from their phone, edit prices, and receive customer orders straight on WhatsApp.
               </p>
               <div class="tags">
-                <span class="tag">Admin Dashboard</span>
+                <span class="tag">Phone Admin Panel</span>
                 <span class="tag">WhatsApp Orders</span>
-                <span class="tag">Firebase + Cloudinary</span>
-                <span class="tag">₹0 Hosting</span>
+                <span class="tag">Shareable Links</span>
+                <span class="tag">No Monthly Bills</span>
               </div>
               <div class="project-footer">
                 <a href="https://quinsperfumes.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -654,18 +707,18 @@
           <!-- Project 2: SpeakBuddy -->
           <article class="project-card">
             <div class="project-banner banner-speak">
-              <span class="project-type">Real-Time Web App</span>
+              <span class="project-type">Interactive Web App</span>
               <h3>SpeakBuddy</h3>
             </div>
             <div class="project-body">
               <p>
-                A zero-login English speaking partner finder. Users enter their email, join a live matching queue powered by Firebase Firestore, and automatically get paired with a non-repeating practice partner for 24 hours.
+                A zero-login English speaking partner finder. Users enter their email, join a live matching queue, and automatically get paired with a fresh practice partner every 24 hours without needing passwords or downloads.
               </p>
               <div class="tags">
-                <span class="tag">Live Queue</span>
-                <span class="tag">Firestore DB</span>
+                <span class="tag">Real-Time Matching</span>
                 <span class="tag">Zero-Login UX</span>
-                <span class="tag">SEO Indexed</span>
+                <span class="tag">Instant Updates</span>
+                <span class="tag">Search Ready</span>
               </div>
               <div class="project-footer">
                 <a href="https://speakbuddy-in.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -678,18 +731,18 @@
           <!-- Project 3: CricSphere -->
           <article class="project-card">
             <div class="project-banner banner-cric">
-              <span class="project-type">Sports App &amp; PWA</span>
+              <span class="project-type">Sports App &amp; Mobile Web</span>
               <h3>CricSphere</h3>
             </div>
             <div class="project-body">
               <p>
-                A fast cricket platform featuring live scores, upcoming series filters, serverless API caching on Cloudflare Workers, and a built-in gully cricket match scorer—packaged as an installable mobile web app (PWA).
+                A fast cricket platform featuring live scores, upcoming match filters, instant score updates, and a built-in local match scorer—designed to install and run smoothly like a mobile app right from the browser.
               </p>
               <div class="tags">
-                <span class="tag">Live API + Caching</span>
-                <span class="tag">Cloudflare Workers</span>
-                <span class="tag">Local Scorer</span>
-                <span class="tag">Installable PWA</span>
+                <span class="tag">Live Scores</span>
+                <span class="tag">Fast Data Sync</span>
+                <span class="tag">Built-in Scorer</span>
+                <span class="tag">Installable App</span>
               </div>
               <div class="project-footer">
                 <a href="https://cricsphere.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -708,7 +761,7 @@
         <div class="section-head">
           <div class="section-kicker">Transparent Pricing</div>
           <h2>Simple One-Time Packages</h2>
-          <p>Pay once for the build. Hosted free on Cloudflare Pages—only pay if you choose a custom .com / .in domain.</p>
+          <p>Pay once for your website build—no recurring store subscriptions or sales commissions. Optional custom .com or .in domains can be connected anytime.</p>
           <div class="currency-toggle" role="group" aria-label="Currency selector">
             <button type="button" class="currency-btn active" data-currency="INR">₹ INR (India)</button>
             <button type="button" class="currency-btn" data-currency="USD">$ USD (Global)</button>
@@ -720,12 +773,13 @@
           <div class="price-card">
             <h3>Starter Business Page</h3>
             <p class="price-desc">Best for tutors, salons, creators, and local services.</p>
-            <div class="price-amount" data-inr="₹2,500" data-usd="$35">₹2,500 <span>one-time</span></div>
+            <div class="price-label">Starting at</div>
+            <div class="price-amount" data-inr="₹1,999" data-usd="$39">₹1,999 <span>one-time</span></div>
             <ul class="feature-list">
               <li><span class="check">✓</span> Clean 1-page mobile-first website</li>
               <li><span class="check">✓</span> Direct WhatsApp, Instagram &amp; Email buttons</li>
-              <li><span class="check">✓</span> Fast loading &amp; basic Google indexing</li>
-              <li><span class="check">✓</span> Free lifetime hosting setup</li>
+              <li><span class="check">✓</span> Fast loading &amp; basic Google setup</li>
+              <li><span class="check">✓</span> Zero monthly platform or subscription fees</li>
             </ul>
             <button type="button" class="btn btn-outline js-select-plan" data-plan="Starter Business Page">
               Get Started
@@ -737,13 +791,14 @@
             <span class="popular-pill">Most Popular</span>
             <h3>WhatsApp Storefront</h3>
             <p class="price-desc">Built for Instagram sellers, boutiques, bakeries &amp; small shops.</p>
-            <div class="price-amount" data-inr="₹6,000" data-usd="$79">₹6,000 <span>one-time</span></div>
+            <div class="price-label">Starting at</div>
+            <div class="price-amount" data-inr="₹4,499" data-usd="$89">₹4,499 <span>one-time</span></div>
             <ul class="feature-list">
               <li><span class="check">✓</span> Full product catalog with categories &amp; search</li>
-              <li><span class="check">✓</span> PIN-protected phone admin panel (add/edit items anytime)</li>
+              <li><span class="check">✓</span> Private phone admin panel (add or edit items anytime)</li>
               <li><span class="check">✓</span> Instant "Order on WhatsApp" checkout button</li>
               <li><span class="check">✓</span> Per-product share links for Instagram &amp; WhatsApp</li>
-              <li><span class="check">✓</span> Free hosting—zero monthly Shopify fees</li>
+              <li><span class="check">✓</span> Zero monthly store subscriptions or order cuts</li>
             </ul>
             <button type="button" class="btn btn-primary js-select-plan" data-plan="WhatsApp Storefront">
               Build My Store
@@ -752,19 +807,24 @@
 
           <!-- Package 3 -->
           <div class="price-card">
-            <h3>Custom Web App / PWA</h3>
-            <p class="price-desc">For interactive tools, databases, or installable Android apps.</p>
-            <div class="price-amount" data-inr="₹10,000+" data-usd="$130+">₹10,000+ <span>custom</span></div>
+            <h3>Custom Web App / Mobile App</h3>
+            <p class="price-desc">For interactive tools, custom dashboards, or Android apps.</p>
+            <div class="price-label">Starting at</div>
+            <div class="price-amount" data-inr="₹8,999+" data-usd="$149+">₹8,999+ <span>custom</span></div>
             <ul class="feature-list">
-              <li><span class="check">✓</span> Custom features &amp; Firebase database integration</li>
-              <li><span class="check">✓</span> Serverless API &amp; Cloudflare Workers setup</li>
-              <li><span class="check">✓</span> Convert web app into Android APK / Play Store AAB</li>
-              <li><span class="check">✓</span> Ongoing edits &amp; feature support available</li>
+              <li><span class="check">✓</span> Custom features &amp; real-time data syncing</li>
+              <li><span class="check">✓</span> Smart live dashboards &amp; automated workflows</li>
+              <li><span class="check">✓</span> Turn your website into an installable Android app</li>
+              <li><span class="check">✓</span> Ongoing updates &amp; feature support available</li>
             </ul>
-            <button type="button" class="btn btn-outline js-select-plan" data-plan="Custom Web App / PWA">
+            <button type="button" class="btn btn-outline js-select-plan" data-plan="Custom Web App / Mobile App">
               Request Quote
             </button>
           </div>
+        </div>
+
+        <div class="guarantee-note">
+          🔒 Safe &amp; Simple Process: Preview your live working website before making final payment.
         </div>
       </div>
     </section>
@@ -790,7 +850,7 @@
                 <select id="projectType">
                   <option value="WhatsApp Storefront">WhatsApp Storefront (Product Catalog)</option>
                   <option value="Starter Business Page">Starter Business / Portfolio Page</option>
-                  <option value="Custom Web App / PWA">Custom Web App / Android PWA</option>
+                  <option value="Custom Web App / Mobile App">Custom Web App / Android App</option>
                   <option value="Website Edit / Fix">Small Edit or Website Fix</option>
                 </select>
               </div>
@@ -805,15 +865,17 @@
 
             <div class="contact-actions">
               <button type="button" id="sendWhatsAppBtn" class="btn btn-whatsapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.93 11.93 0 0 0 5.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.41ZM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.84-9.92 9.84Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
                 Send via WhatsApp
               </button>
-              <button type="button" id="sendEmailBtn" class="btn btn-outline">
+              <button type="button" id="sendEmailBtn" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
                 Send via Email
               </button>
             </div>
           </form>
           <p class="contact-note">
-            Prefer direct messaging? Email us at <a href="#" class="js-email-text" style="color: var(--primary); font-weight: 600;"></a>
+            Tap either button to open your app with your message pre-filled — fast replies, no phone calls needed.
           </p>
         </div>
       </div>
@@ -822,34 +884,30 @@
 
   <footer>
     <div class="container">
-      <p>© <span id="year"></span> Webcraft. Clean, fast websites — Hosted free on Cloudflare Pages.</p>
+      <p>© <span id="year"></span> Webcraft. Fast, mobile-first websites with zero monthly fees.</p>
     </div>
   </footer>
 
   <script>
-    // ==========================================
-    // EDIT ONLY THESE 2 LINES WITH YOUR DETAILS
-    // ==========================================
     const CONFIG = {
-      whatsappNumber: "917301721949", // Country code + 10-digit number (no + or spaces)
-      email: "jhaharshkumar59@gmail.com",    // Your work/business email
+      whatsappNumber: "917301721949",
+      email: "jhaharshkumar59@gmail.com",
       defaultMessage: "Hi Webcraft! I checked your portfolio and want to discuss a website."
     };
 
     // Set current year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Wire up direct WhatsApp & Email links
+    // Wire up direct WhatsApp & Email buttons (without exposing email as visible text)
     const directWaUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.defaultMessage)}`;
     document.querySelectorAll(".js-wa-direct").forEach((el) => {
       el.href = directWaUrl;
     });
 
-    const emailTextEl = document.querySelector(".js-email-text");
-    if (emailTextEl) {
-      emailTextEl.textContent = CONFIG.email;
-      emailTextEl.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Website Inquiry")}`;
-    }
+    const directEmailUrl = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Website Inquiry — Webcraft")}&body=${encodeURIComponent(CONFIG.defaultMessage)}`;
+    document.querySelectorAll(".js-email-direct").forEach((el) => {
+      el.href = directEmailUrl;
+    });
 
     // Currency switcher (INR <-> USD)
     const currencyButtons = document.querySelectorAll(".currency-btn");
