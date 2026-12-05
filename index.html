@@ -20,6 +20,8 @@
       --primary-dark: #0052cc;
       --whatsapp: #16a34a;
       --whatsapp-dark: #15803d;
+      --instagram: #e1306c;
+      --instagram-dark: #be185d;
       --radius: 16px;
       --shadow: 0 10px 30px -12px rgba(2, 21, 59, 0.12);
     }
@@ -84,7 +86,7 @@
 
     .brand-logo {
       display: none;
-      height: 64px;
+      height: 56px;
       width: auto;
       max-width: 160px;
       object-fit: contain;
@@ -178,6 +180,16 @@
     .btn-primary:hover {
       background: var(--primary-dark);
       box-shadow: 0 8px 20px -6px rgba(0, 102, 255, 0.45);
+    }
+
+    .btn-instagram {
+      background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+      color: #ffffff;
+    }
+
+    .btn-instagram:hover {
+      opacity: 0.94;
+      box-shadow: 0 8px 20px -6px rgba(225, 48, 108, 0.45);
     }
 
     .btn-outline {
@@ -464,31 +476,37 @@
       flex: 1;
     }
 
-    /* Pricing */
-    .currency-toggle {
-      display: inline-flex;
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 12px;
-      margin-top: 16px;
+    /* Pricing & Currency Controls */
+    .currency-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .currency-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 16px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .currency-btn.active {
+    .currency-select {
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(2, 21, 59, 0.08);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .currency-select:focus {
+      border-color: var(--primary);
+    }
+
+    .currency-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .pricing-grid {
@@ -599,7 +617,7 @@
       border: 1px solid #bfdbfe;
       padding: 12px 18px;
       border-radius: 12px;
-      max-width: 660px;
+      max-width: 720px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -687,7 +705,7 @@
         grid-template-columns: 1fr 1fr;
       }
       .contact-actions {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
       .contact-box {
         padding: 40px;
@@ -743,6 +761,10 @@
           <a href="#contact" class="btn btn-primary js-email-direct">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
             Send an Email
+          </a>
+          <a href="https://instagram.com/get_webcraft" target="_blank" rel="noopener noreferrer" class="btn btn-instagram js-ig-direct">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>
+            Instagram
           </a>
         </div>
         <a href="#work" class="hero-sublink">Explore live projects ↓</a>
@@ -865,10 +887,24 @@
         <div class="section-head">
           <div class="section-kicker">Transparent Pricing</div>
           <h2>Simple One-Time Packages</h2>
-          <p>Pay once for your website build—no recurring store subscriptions or sales commissions. Optional custom .com or .in domains can be connected anytime.</p>
-          <div class="currency-toggle" role="group" aria-label="Currency selector">
-            <button type="button" class="currency-btn active" data-currency="INR">₹ INR (India)</button>
-            <button type="button" class="currency-btn" data-currency="USD">$ USD (Global)</button>
+          <p>Pay once for your website build—no recurring store subscriptions or sales commissions. Optional custom domains can be connected anytime.</p>
+
+          <div class="currency-bar">
+            <select id="currencySelect" class="currency-select" aria-label="Select display currency">
+              <option value="USD">$ USD — US Dollar</option>
+              <option value="INR">₹ INR — Indian Rupee</option>
+              <option value="AED">AED — UAE Dirham</option>
+              <option value="GBP">£ GBP — British Pound</option>
+              <option value="EUR">€ EUR — Euro</option>
+              <option value="ZAR">R ZAR — South African Rand</option>
+              <option value="NGN">₦ NGN — Nigerian Naira</option>
+              <option value="KES">KSh KES — Kenyan Shilling</option>
+              <option value="MYR">RM MYR — Malaysian Ringgit</option>
+              <option value="SGD">S$ SGD — Singapore Dollar</option>
+              <option value="CAD">C$ CAD — Canadian Dollar</option>
+              <option value="AUD">A$ AUD — Australian Dollar</option>
+            </select>
+            <span class="currency-status" id="currencyStatus">Auto-detecting local currency...</span>
           </div>
         </div>
 
@@ -878,7 +914,7 @@
             <h3>Starter Business Page</h3>
             <p class="price-desc">Best for tutors, salons, creators, and local services.</p>
             <div class="price-label">Starting at</div>
-            <div class="price-amount" data-inr="₹1,999" data-usd="$39">₹1,999 <span>one-time</span></div>
+            <div class="price-amount" data-usd="39" data-inr="1999" data-plus="false">$39 <span>one-time</span></div>
             <ul class="feature-list">
               <li><span class="check">✓</span> Clean 1-page mobile-first website</li>
               <li><span class="check">✓</span> Direct WhatsApp, Instagram &amp; Email buttons</li>
@@ -896,7 +932,7 @@
             <h3>WhatsApp Storefront</h3>
             <p class="price-desc">Built for Instagram sellers, boutiques, bakeries &amp; small shops.</p>
             <div class="price-label">Starting at</div>
-            <div class="price-amount" data-inr="₹4,499" data-usd="$89">₹4,499 <span>one-time</span></div>
+            <div class="price-amount" data-usd="89" data-inr="4499" data-plus="false">$89 <span>one-time</span></div>
             <ul class="feature-list">
               <li><span class="check">✓</span> Full product catalog with categories &amp; search</li>
               <li><span class="check">✓</span> Private phone admin panel (add or edit items anytime)</li>
@@ -914,7 +950,7 @@
             <h3>Custom Web App / Mobile App</h3>
             <p class="price-desc">For interactive tools, custom dashboards, or Android apps.</p>
             <div class="price-label">Starting at</div>
-            <div class="price-amount" data-inr="₹8,999+" data-usd="$149+">₹8,999+ <span>custom</span></div>
+            <div class="price-amount" data-usd="149" data-inr="8999" data-plus="true">$149+ <span>custom</span></div>
             <ul class="feature-list">
               <li><span class="check">✓</span> Custom features &amp; real-time data syncing</li>
               <li><span class="check">✓</span> Smart live dashboards &amp; automated workflows</li>
@@ -927,8 +963,8 @@
           </div>
         </div>
 
-        <div class="guarantee-note">
-          🔒 Safe &amp; Simple Process: Preview your live working website before making final payment.
+        <div class="guarantee-note" id="pricingNote">
+          🔒 Safe &amp; Simple Process: Preview your live working website before making final payment. Local estimates outside USD/INR are approximate.
         </div>
       </div>
     </section>
@@ -939,7 +975,7 @@
         <div class="section-head">
           <div class="section-kicker">Let's Build</div>
           <h2>Start Your Website Today</h2>
-          <p>Share what you need below and send it straight via WhatsApp or Email—no long calls required.</p>
+          <p>Share what you need below and send it straight via WhatsApp, Email, or Instagram—no long calls required.</p>
         </div>
 
         <div class="contact-box">
@@ -976,10 +1012,14 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
                 Send via Email
               </button>
+              <a href="https://instagram.com/get_webcraft" target="_blank" rel="noopener noreferrer" class="btn btn-instagram js-ig-direct">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>
+                Open Instagram
+              </a>
             </div>
           </form>
           <p class="contact-note">
-            Tap either button to open your app with your message pre-filled — fast replies, no phone calls needed.
+            Tap any button to open your app or profile directly — fast replies, no phone calls needed.
           </p>
         </div>
       </div>
@@ -996,8 +1036,8 @@
     const CONFIG = {
       whatsappNumber: "917301721949",
       email: "jhaharshkumar59@gmail.com",
+      instagramHandle: "get_webcraft",
       defaultMessage: "Hi Webcraft! I checked your portfolio and want to discuss a website.",
-      // Upload matching files to your Webcraft repo OR replace with full https:// image URLs
       brandLogo: "webcraft-logo.png",
       logos: {
         quins: "quins-logo.png",
@@ -1066,7 +1106,7 @@
       }
     });
 
-    // Wire up direct WhatsApp & Email buttons
+    // Wire up direct WhatsApp, Email & Instagram buttons
     const directWaUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.defaultMessage)}`;
     document.querySelectorAll(".js-wa-direct").forEach((el) => {
       el.href = directWaUrl;
@@ -1077,23 +1117,138 @@
       el.href = directEmailUrl;
     });
 
-    // Currency switcher (INR <-> USD)
-    const currencyButtons = document.querySelectorAll(".currency-btn");
+    const directIgUrl = `https://instagram.com/${CONFIG.instagramHandle}`;
+    document.querySelectorAll(".js-ig-direct").forEach((el) => {
+      el.href = directIgUrl;
+    });
+
+    // Currency auto-detection & conversion (INR for India, USD base converted for others)
+    const FALLBACK_RATES_FROM_USD = {
+      USD: 1,
+      AED: 3.6725,
+      GBP: 0.79,
+      EUR: 0.92,
+      ZAR: 18.2,
+      NGN: 1650,
+      KES: 129,
+      MYR: 4.45,
+      SGD: 1.34,
+      CAD: 1.4,
+      AUD: 1.53
+    };
+
+    const TIMEZONE_TO_CURRENCY = {
+      "Asia/Kolkata": "INR",
+      "Asia/Calcutta": "INR",
+      "Asia/Dubai": "AED",
+      "Europe/London": "GBP",
+      "Africa/Johannesburg": "ZAR",
+      "Africa/Lagos": "NGN",
+      "Africa/Nairobi": "KES",
+      "Asia/Kuala_Lumpur": "MYR",
+      "Asia/Singapore": "SGD",
+      "America/Toronto": "CAD",
+      "America/Vancouver": "CAD",
+      "Australia/Sydney": "AUD",
+      "Australia/Melbourne": "AUD"
+    };
+
+    let liveRates = { ...FALLBACK_RATES_FROM_USD };
+    const currencySelect = document.getElementById("currencySelect");
+    const currencyStatus = document.getElementById("currencyStatus");
     const priceElements = document.querySelectorAll(".price-amount");
 
-    currencyButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currencyButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const curr = btn.dataset.currency;
+    function detectDefaultCurrency() {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (TIMEZONE_TO_CURRENCY[tz]) return TIMEZONE_TO_CURRENCY[tz];
+      if (tz.startsWith("Europe/")) return "EUR";
+      if (tz.startsWith("America/")) return "USD";
+      return "USD";
+    }
 
-        priceElements.forEach((el) => {
-          const label = el.querySelector("span").outerHTML;
-          const amount = curr === "USD" ? el.dataset.usd : el.dataset.inr;
-          el.innerHTML = `${amount} ${label}`;
-        });
+    function formatConvertedAmount(usdAmount, currencyCode) {
+      const rate = liveRates[currencyCode] || FALLBACK_RATES_FROM_USD[currencyCode] || 1;
+      const raw = usdAmount * rate;
+
+      let step = 1;
+      if (raw >= 5000) step = 500;
+      else if (raw >= 500) step = 50;
+      else if (raw >= 100) step = 5;
+
+      const rounded = Math.round(raw / step) * step;
+      const prefix = raw < 1 ? "~" : "";
+
+      try {
+        const formatted = new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: currencyCode,
+          maximumFractionDigits: 0
+        }).format(rounded);
+        return `${prefix}${formatted}`;
+      } catch {
+        return `${prefix}${currencyCode} ${rounded.toLocaleString("en-US")}`;
+      }
+    }
+
+    function renderPrices(currencyCode, isAutoDetected = false) {
+      priceElements.forEach((el) => {
+        const label = el.querySelector("span").outerHTML;
+        const hasPlus = el.dataset.plus === "true";
+
+        if (currencyCode === "INR") {
+          const inrVal = Number(el.dataset.inr);
+          const formatted = `₹${inrVal.toLocaleString("en-IN")}${hasPlus ? "+" : ""}`;
+          el.innerHTML = `${formatted} ${label}`;
+          return;
+        }
+
+        if (currencyCode === "USD") {
+          const usdVal = Number(el.dataset.usd);
+          const formatted = `$${usdVal.toLocaleString("en-US")}${hasPlus ? "+" : ""}`;
+          el.innerHTML = `${formatted} ${label}`;
+          return;
+        }
+
+        const usdVal = Number(el.dataset.usd);
+        const converted = formatConvertedAmount(usdVal, currencyCode);
+        el.innerHTML = `${converted}${hasPlus ? "+" : ""} ${label}`;
       });
+
+      if (currencyCode === "INR") {
+        currencyStatus.textContent = isAutoDetected ? "Showing India rates (₹ INR)" : "Showing ₹ INR";
+      } else if (currencyCode === "USD") {
+        currencyStatus.textContent = isAutoDetected ? "Showing global rates ($ USD)" : "Showing $ USD";
+      } else {
+        currencyStatus.textContent = `Estimated in ${currencyCode} (billed in USD)`;
+      }
+    }
+
+    const initialCurrency = detectDefaultCurrency();
+    if (![...currencySelect.options].some((o) => o.value === initialCurrency)) {
+      const extraOpt = document.createElement("option");
+      extraOpt.value = initialCurrency;
+      extraOpt.textContent = `${initialCurrency} — Local Currency`;
+      currencySelect.appendChild(extraOpt);
+    }
+    currencySelect.value = initialCurrency;
+    renderPrices(initialCurrency, true);
+
+    currencySelect.addEventListener("change", () => {
+      renderPrices(currencySelect.value, false);
     });
+
+    // Fetch live USD exchange rates quietly in background
+    fetch("https://open.er-api.com/v6/latest/USD")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.rates) {
+          liveRates = { ...FALLBACK_RATES_FROM_USD, ...data.rates };
+          renderPrices(currencySelect.value, true);
+        }
+      })
+      .catch(() => {
+        // Silent fallback to built-in rates
+      });
 
     // Package button -> scroll to contact & select plan
     document.querySelectorAll(".js-select-plan").forEach((btn) => {
