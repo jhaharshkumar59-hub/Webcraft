@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Webcraft — Fast Websites with Zero Monthly Fees</title>
   <meta name="description" content="Webcraft builds fast, mobile-first business websites, WhatsApp product stores, and custom web apps with one-time pricing and no monthly platform fees." />
+  <link rel="icon" id="siteFavicon" href="webcraft-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,15 +13,15 @@
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
-      --text: #0f172a;
+      --text: #02153b;
       --muted: #475569;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
+      --primary: #0066ff;
+      --primary-dark: #0052cc;
       --whatsapp: #16a34a;
       --whatsapp-dark: #15803d;
       --radius: 16px;
-      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+      --shadow: 0 10px 30px -12px rgba(2, 21, 59, 0.12);
     }
 
     * {
@@ -58,7 +59,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(248, 250, 252, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -67,18 +68,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      height: 74px;
       gap: 10px;
     }
 
     .brand {
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 8px;
       flex-shrink: 0;
+      height: 100%;
+    }
+
+    .brand-logo {
+      display: none;
+      height: 64px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .brand-logo.loaded {
+      display: block;
+    }
+
+    .brand-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .brand-dot {
@@ -87,6 +107,14 @@
       border-radius: 50%;
       background: var(--primary);
       display: inline-block;
+    }
+
+    .brand-web {
+      color: #02153b;
+    }
+
+    .brand-craft {
+      color: #0066ff;
     }
 
     .nav-links {
@@ -149,7 +177,7 @@
 
     .btn-primary:hover {
       background: var(--primary-dark);
-      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(0, 102, 255, 0.45);
     }
 
     .btn-outline {
@@ -304,11 +332,11 @@
 
     .project-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 18px 36px -14px rgba(2, 21, 59, 0.18);
     }
 
     .project-banner {
-      height: 150px;
+      height: 158px;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -322,7 +350,7 @@
     }
 
     .banner-speak {
-      background: linear-gradient(135deg, #0f766e 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #0066ff 100%);
     }
 
     .banner-cric {
@@ -340,10 +368,61 @@
       letter-spacing: 0.02em;
     }
 
-    .project-banner h3 {
-      font-size: 1.45rem;
+    .project-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .project-logo-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .project-logo-wrap.has-logo {
+      background: #ffffff;
+      border-color: rgba(255, 255, 255, 0.9);
+      padding: 4px;
+    }
+
+    .project-logo {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .project-logo.loaded {
+      display: block;
+    }
+
+    .project-logo-fallback {
+      font-size: 1rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .project-banner h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     .project-body {
@@ -409,7 +488,7 @@
     .currency-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 6px rgba(2, 21, 59, 0.08);
     }
 
     .pricing-grid {
@@ -431,7 +510,7 @@
 
     .price-card.featured {
       border: 2px solid var(--primary);
-      box-shadow: 0 16px 34px -14px rgba(37, 99, 235, 0.22);
+      box-shadow: 0 16px 34px -14px rgba(0, 102, 255, 0.24);
     }
 
     .popular-pill {
@@ -515,7 +594,7 @@
       margin-top: 24px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--text);
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       padding: 12px 18px;
@@ -595,6 +674,10 @@
       font-size: 0.88rem;
     }
 
+    .footer-brand {
+      font-weight: 800;
+    }
+
     /* Responsive Desktop Tweaks */
     @media (min-width: 720px) {
       .nav-links {
@@ -617,9 +700,12 @@
   <!-- Header -->
   <header>
     <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-dot"></span>
-        Webcraft
+      <a href="#" class="brand" aria-label="Webcraft Home">
+        <img class="brand-logo" id="brandLogo" alt="Webcraft" />
+        <span class="brand-text" id="brandText">
+          <span class="brand-dot"></span>
+          <span><span class="brand-web">Web</span><span class="brand-craft">craft</span></span>
+        </span>
       </a>
       <nav class="nav-links">
         <a href="#work">Live Work</a>
@@ -684,7 +770,13 @@
           <article class="project-card">
             <div class="project-banner banner-quins">
               <span class="project-type">Online Storefront</span>
-              <h3>Quins Perfumes</h3>
+              <div class="project-title-row">
+                <div class="project-logo-wrap" data-logo-key="quins">
+                  <span class="project-logo-fallback">QP</span>
+                  <img class="project-logo" alt="Quins Perfumes logo" />
+                </div>
+                <h3>Quins Perfumes</h3>
+              </div>
             </div>
             <div class="project-body">
               <p>
@@ -708,7 +800,13 @@
           <article class="project-card">
             <div class="project-banner banner-speak">
               <span class="project-type">Interactive Web App</span>
-              <h3>SpeakBuddy</h3>
+              <div class="project-title-row">
+                <div class="project-logo-wrap" data-logo-key="speakbuddy">
+                  <span class="project-logo-fallback">SB</span>
+                  <img class="project-logo" alt="SpeakBuddy logo" />
+                </div>
+                <h3>SpeakBuddy</h3>
+              </div>
             </div>
             <div class="project-body">
               <p>
@@ -732,7 +830,13 @@
           <article class="project-card">
             <div class="project-banner banner-cric">
               <span class="project-type">Sports App &amp; Mobile Web</span>
-              <h3>CricSphere</h3>
+              <div class="project-title-row">
+                <div class="project-logo-wrap" data-logo-key="cricsphere">
+                  <span class="project-logo-fallback">CS</span>
+                  <img class="project-logo" alt="CricSphere logo" />
+                </div>
+                <h3>CricSphere</h3>
+              </div>
             </div>
             <div class="project-body">
               <p>
@@ -884,7 +988,7 @@
 
   <footer>
     <div class="container">
-      <p>© <span id="year"></span> Webcraft. Fast, mobile-first websites with zero monthly fees.</p>
+      <p>© <span id="year"></span> <span class="footer-brand"><span class="brand-web">Web</span><span class="brand-craft">craft</span></span>. Fast, mobile-first websites with zero monthly fees.</p>
     </div>
   </footer>
 
@@ -892,13 +996,77 @@
     const CONFIG = {
       whatsappNumber: "917301721949",
       email: "jhaharshkumar59@gmail.com",
-      defaultMessage: "Hi Webcraft! I checked your portfolio and want to discuss a website."
+      defaultMessage: "Hi Webcraft! I checked your portfolio and want to discuss a website.",
+      // Upload matching files to your Webcraft repo OR replace with full https:// image URLs
+      brandLogo: "webcraft-logo.png",
+      logos: {
+        quins: "quins-logo.png",
+        speakbuddy: "speakbuddy-logo.png",
+        cricsphere: "cricsphere-logo.png"
+      }
     };
 
     // Set current year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Wire up direct WhatsApp & Email buttons (without exposing email as visible text)
+    // Load full Webcraft logo in navbar (and hide fallback text when loaded)
+    const brandLogoEl = document.getElementById("brandLogo");
+    const brandTextEl = document.getElementById("brandText");
+    const faviconEl = document.getElementById("siteFavicon");
+
+    if (CONFIG.brandLogo && brandLogoEl) {
+      if (faviconEl) faviconEl.href = CONFIG.brandLogo;
+
+      const showBrandLogo = () => {
+        brandLogoEl.classList.add("loaded");
+        if (brandTextEl) brandTextEl.style.display = "none";
+      };
+
+      const showBrandText = () => {
+        brandLogoEl.classList.remove("loaded");
+        if (brandTextEl) brandTextEl.style.display = "inline-flex";
+      };
+
+      brandLogoEl.addEventListener("load", showBrandLogo);
+      brandLogoEl.addEventListener("error", showBrandText);
+      brandLogoEl.src = CONFIG.brandLogo;
+
+      if (brandLogoEl.complete && brandLogoEl.naturalWidth > 0) {
+        showBrandLogo();
+      }
+    }
+
+    // Load project logos with clean monogram fallback
+    document.querySelectorAll(".project-logo-wrap").forEach((wrap) => {
+      const key = wrap.dataset.logoKey;
+      const src = CONFIG.logos[key];
+      const img = wrap.querySelector(".project-logo");
+      const fallback = wrap.querySelector(".project-logo-fallback");
+
+      if (!src || !img) return;
+
+      const showLogo = () => {
+        wrap.classList.add("has-logo");
+        img.classList.add("loaded");
+        if (fallback) fallback.style.display = "none";
+      };
+
+      const showFallback = () => {
+        wrap.classList.remove("has-logo");
+        img.classList.remove("loaded");
+        if (fallback) fallback.style.display = "flex";
+      };
+
+      img.addEventListener("load", showLogo);
+      img.addEventListener("error", showFallback);
+      img.src = src;
+
+      if (img.complete && img.naturalWidth > 0) {
+        showLogo();
+      }
+    });
+
+    // Wire up direct WhatsApp & Email buttons
     const directWaUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.defaultMessage)}`;
     document.querySelectorAll(".js-wa-direct").forEach((el) => {
       el.href = directWaUrl;
