@@ -324,6 +324,114 @@
       font-size: 0.98rem;
     }
 
+    /* Compare & Process Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .compare-card.old {
+      border-color: #fecaca;
+    }
+
+    .compare-card.new {
+      border-color: #bfdbfe;
+    }
+
+    .pill-bad {
+      display: inline-block;
+      background: #fef2f2;
+      color: #dc2626;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .pill-good {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .compare-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .x-mark {
+      color: #dc2626;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     /* Projects Grid */
     .projects-grid {
       display: grid;
@@ -726,6 +834,7 @@
         </span>
       </a>
       <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
         <a href="#work">Live Work</a>
         <a href="#pricing">Packages</a>
         <a href="#contact">Contact</a>
@@ -767,13 +876,43 @@
             Instagram
           </a>
         </div>
-        <a href="#work" class="hero-sublink">Explore live projects ↓</a>
+        <a href="#how-it-works" class="hero-sublink">See how it works ↓</a>
 
         <div class="trust-strip">
           <div class="trust-item">⚡ Fast Mobile Loading</div>
           <div class="trust-item">💳 Zero Monthly Platform Fees</div>
           <div class="trust-item">✏️ Easy Phone Admin Updates</div>
           <div class="trust-item">💬 Fast Chat Support</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Switch (Manual DMs vs Storefront) -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Why Switch</div>
+          <h2>Manual DMs vs. Your Mobile Storefront</h2>
+          <p>Turn curious Instagram &amp; WhatsApp profile visitors into clear, ready-to-confirm orders.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card old">
+            <span class="pill-bad">Manual DM Selling</span>
+            <ul class="compare-list">
+              <li><span class="x-mark">✕</span> Repeating prices, options, and stock status in chats</li>
+              <li><span class="x-mark">✕</span> Buyers dropping off while waiting for a reply</li>
+              <li><span class="x-mark">✕</span> Paying monthly subscriptions or marketplace cuts</li>
+            </ul>
+          </div>
+          <div class="compare-card new">
+            <span class="pill-good">Your Webcraft Storefront</span>
+            <ul class="compare-list">
+              <li><span class="check">✓</span> Categories, search, and per-item shareable links</li>
+              <li><span class="check">✓</span> One-tap "Order on WhatsApp" with item details</li>
+              <li><span class="check">✓</span> Private phone admin panel to add or edit items anytime</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -881,13 +1020,13 @@
       </div>
     </section>
 
-    <!-- Packages / Pricing -->
+    <!-- 3-Step Process + Packages / Pricing -->
     <section id="pricing">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Transparent Pricing</div>
-          <h2>Simple One-Time Packages</h2>
-          <p>Pay once for your website build—no recurring store subscriptions or sales commissions. Optional custom domains can be connected anytime.</p>
+          <div class="section-kicker">Simple Process &amp; Pricing</div>
+          <h2>How We Build &amp; Simple One-Time Packages</h2>
+          <p>Share 3–4 sample items, test your working preview first, and launch with zero recurring store subscriptions.</p>
 
           <div class="currency-bar">
             <select id="currencySelect" class="currency-select" aria-label="Select display currency">
@@ -905,6 +1044,24 @@
               <option value="AUD">A$ AUD — Australian Dollar</option>
             </select>
             <span class="currency-status" id="currencyStatus">Auto-detecting local currency...</span>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Share Sample Items</h3>
+            <p>Send 3–4 product photos and prices on WhatsApp or Instagram so we match your brand style.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Preview Your Live Store</h3>
+            <p>Test your working storefront and phone admin panel on your own phone before final payment.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Launch &amp; Manage Anytime</h3>
+            <p>Put the link in your bio and add or edit items from your phone with zero monthly fees.</p>
           </div>
         </div>
 
