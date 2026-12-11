@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — Webcraft Mobile Storefronts</title>
+  <meta name="description" content="Turn Instagram DMs into one-tap WhatsApp orders with a fast mobile catalog and phone admin panel. No monthly fees, no upfront payment." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #121827;
+      --card-border: #1f293d;
+      --text: #f3f6fc;
+      --muted: #9aa6bf;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --red-soft: rgba(239, 68, 68, 0.12);
+      --red-text: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+    }
+
+    .hero {
+      padding: 28px 0 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .compare-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card.old {
+      border-color: rgba(239, 68, 68, 0.28);
+    }
+
+    .card.new {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-old {
+      display: inline-block;
+      background: var(--red-soft);
+      color: var(--red-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pill-new {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    ul.clean {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    ul.clean li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .card.old ul.clean li::before {
+      content: "✕";
+      position: absolute;
+      left: 0;
+      color: var(--red-text);
+      font-weight: 700;
+    }
+
+    .card.new ul.clean li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step h3 {
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .demo-box {
+      background: linear-gradient(145deg, #131c31, #0f172a);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .demo-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 6px 0 14px;
+    }
+
+    .btn-demo {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent);
+      color: #06101d;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .trust-card {
+      background: var(--card);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .price-main {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-note {
+      font-size: 0.82rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .guarantee-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .guarantee-list li strong {
+      color: var(--text);
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--card-border);
+      padding: 12px 16px;
+      z-index: 50;
+    }
+
+    .sticky-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .btn-wa {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--green);
+      color: #041309;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 13px 16px;
+      border-radius: 11px;
+      text-decoration: none;
+    }
+
+    .btn-wa:active {
+      background: var(--green-dark);
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="/" class="brand">Web<span>craft</span></a>
+      <a href="/" class="back-link">← Portfolio</a>
+    </header>
+
+    <section class="hero">
+      <div class="badge">Built for Instagram &amp; WhatsApp Sellers</div>
+      <h1>Turn Bio Clicks into Ready-Made WhatsApp Orders</h1>
+      <p>Replace endless "Price?" and "Available?" DMs with a fast mobile product catalog you control straight from your phone—with zero monthly Shopify fees.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Why Small Brands Switch</div>
+      <div class="compare-grid">
+        <div class="card old">
+          <div class="pill-old">Manual DM Selling</div>
+          <ul class="clean">
+            <li>Answering the same price &amp; stock questions all day</li>
+            <li>Buyers drop off while waiting for replies</li>
+            <li>No clean place to browse categories or bundle deals</li>
+          </ul>
+        </div>
+        <div class="card new">
+          <div class="pill-new">Your Webcraft Storefront</div>
+          <ul class="clean">
+            <li>Shoppers filter by category, scent, or price in seconds</li>
+            <li>One tap sends you a pre-filled WhatsApp order with total</li>
+            <li>Add products or mark items Out of Stock from your phone</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">See a Live Storefront on Your Phone</div>
+      <div class="demo-box">
+        <strong>Quins Perfumes — Live Client Store</strong>
+        <p>Tap around the product filters, individual product pages, and one-tap WhatsApp order button to test how your buyers will shop.</p>
+        <a href="https://quinsperfumes.pages.dev" target="_blank" rel="noopener" class="btn-demo">Open Live Perfume Demo ↗</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">How Your Store Gets Built (2–3 Days)</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Send 3–4 Product Photos &amp; Prices</h3>
+            <p>Share a few best-sellers on Instagram or WhatsApp so we match your brand colors and style.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Test Your Working Preview Link</h3>
+            <p>We build a live preview link first so you can tap through your store and phone admin panel yourself.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Launch &amp; Paste in Your Bio</h3>
+            <p>Once you approve the preview, we load your full catalog and hand over your private PIN admin access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Simple One-Time Pricing &amp; Zero-Risk Offer</div>
+      <div class="trust-card">
+        <div class="price-row">
+          <div class="price-main">₹2,999 <span style="font-size:0.85rem;font-weight:500;color:var(--muted);">/ $49 one-time</span></div>
+          <div class="price-note">No monthly platform fees</div>
+        </div>
+        <ul class="guarantee-list">
+          <li>• <strong>₹0 / $0 Advance Payment:</strong> Pay only after you see your working preview link live.</li>
+          <li>• <strong>100% Phone-Managed:</strong> Private PIN-protected admin page—no laptop or coding needed.</li>
+          <li>• <strong>Fast Loading:</strong> Hosted on global edge servers so your bio link opens instantly on mobile data.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Webcraft Studio • Mobile-First Storefronts for Small Businesses
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a href="https://wa.me/917301721949?text=Hi%20Webcraft!%20I%20checked%20your%20guide%20and%20would%20like%20a%20free%20preview%20for%20my%20store." target="_blank" rel="noopener" class="btn-wa">
+        Request Free Store Preview on WhatsApp
+      </a>
+    </div>
+  </div>
+</body>
+</html>
